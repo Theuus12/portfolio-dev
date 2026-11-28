@@ -23,13 +23,13 @@ export default function Projects() {
     {
       title: 'Bom Motorista',
       tech: 'React Native • Expo • TypeScript • SQLite',
-      description: 'Diário de bordo offline para motoristas de caminhão. Registre jornadas, pausas, viagens, quilometragem, combustível e despesas, com histórico e relatórios em PDF e CSV.',
+      description: 'Diário de bordo offline para motoristas de caminhão, com gráficos de condução, despesas e planejamento de viagens. Registre jornadas e combustível e exporte relatórios em PDF e CSV.',
       image: bomMotoristaImg,
       link: null,
       download: {
-        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.1.0/Bom-Motorista-0.1.0.apk',
+        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.2.0/Bom-Motorista-0.2.0.apk',
         label: 'Baixar APK · Android',
-        note: 'Versão de teste 0.1.0 · Android 7.0+ (ARM). Abra o APK no celular para instalar.',
+        note: 'Versão de teste 0.2.0 · Android 7.0+ (ARM). Abra o APK no celular para instalar ou atualizar.',
       },
     },
     {
