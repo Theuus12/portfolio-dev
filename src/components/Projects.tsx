@@ -3,6 +3,7 @@ import origensImg from '../assets/origens.png'
 import olhaImg from '../assets/olhaoproduto.png'
 import verticeImg from '../assets/vertice-preview.png'
 import raposinhaLinksImg from '../assets/raposinha-links-card.svg'
+import bomMotoristaImg from '../assets/bom-motorista.webp'
 
 export default function Projects() {
   const projects = [
@@ -13,6 +14,23 @@ export default function Projects() {
       description: 'Beta 0.3.0: sobrevivência 3D com mapa ampliado, minimapa, colinas e totens de buffs. Salvas de flechas, escudo, pulos extras, cristais e hordas de até 100 inimigos. Um altar invoca o boss caveira e libera novos monstros após sua derrota. Desenvolvido em Godot com apoio de IA.',
       image: indieImg,
       link: 'https://github.com/Theuus12/chaosboundprototipe',
+      download: {
+        url: 'https://github.com/Theuus12/chaosboundprototipe/releases/download/v0.3.0-beta/Chaosbound-Beta-0.3.0-Windows-x64.zip',
+        label: 'Baixar beta · Windows 64 bits',
+        note: 'Extraia o ZIP e abra o executável. Versão experimental 0.3.0.',
+      },
+    },
+    {
+      title: 'Bom Motorista',
+      tech: 'React Native • Expo • TypeScript • SQLite',
+      description: 'Diário de bordo offline para motoristas de caminhão. Registre jornadas, pausas, viagens, quilometragem, combustível e despesas, com histórico e relatórios em PDF e CSV.',
+      image: bomMotoristaImg,
+      link: null,
+      download: {
+        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.1.0/Bom-Motorista-0.1.0.apk',
+        label: 'Baixar APK · Android',
+        note: 'Versão de teste 0.1.0 · Android 7.0+ (ARM). Abra o APK no celular para instalar.',
+      },
     },
     {
       title: 'Origens Tale',
@@ -56,7 +74,7 @@ export default function Projects() {
               <img
                 src={project.image}
                 alt={project.title}
-                className={`h-40 w-full sm:h-48 lg:h-56 ${project.current ? "object-contain bg-[#182438]" : "object-cover"}`}
+                className={`h-40 w-full sm:h-48 lg:h-56 ${project.download ? "object-contain bg-[#182438]" : "object-cover"}`}
               />
             ) : (
               <div className="h-40 bg-gradient-to-br from-purple-600 to-blue-600 sm:h-48 lg:h-56" />
@@ -77,22 +95,22 @@ export default function Projects() {
           )
           const cardClassName = `${project.current ? "current-project-card" : ""} relative block w-full max-w-md mx-auto overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-inherit no-underline ${project.link ? 'transition-all duration-300 hover:-translate-y-2 hover:border-purple-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]' : ''}`
 
-          return project.current ? (
+          return project.download ? (
             <article key={project.title} className={cardClassName}>
               {cardContent}
               <div className="flex flex-wrap gap-3 px-4 pb-5 sm:px-5">
                 <a
-                  href="https://github.com/Theuus12/chaosboundprototipe/releases/download/v0.3.0-beta/Chaosbound-Beta-0.3.0-Windows-x64.zip"
+                  href={project.download.url}
                   className="rounded-lg bg-amber-300 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
-                  aria-label="Baixar versão beta do Jogo Indie para Windows 64 bits"
+                  aria-label={`${project.download.label} — ${project.title}`}
                 >
-                  Baixar beta · Windows 64 bits
+                  {project.download.label}
                 </a>
-                <a href={project.link!} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-sm text-gray-200 hover:border-amber-300">
+                {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-sm text-gray-200 hover:border-amber-300">
                   Ver código
-                </a>
+                </a>}
               </div>
-              <p className="px-4 pb-5 text-xs text-gray-400 sm:px-5">Extraia o ZIP e abra o executável. Versão experimental 0.3.0.</p>
+              <p className="px-4 pb-5 text-xs text-gray-400 sm:px-5">{project.download.note}</p>
             </article>
           ) : project.link ? (
             <a key={project.title} href={project.link} target="_blank" rel="noreferrer" aria-label={`Abrir projeto ${project.title}`} className={cardClassName}>
