@@ -3,7 +3,7 @@ import origensImg from '../assets/origens.png'
 import olhaImg from '../assets/olhaoproduto.png'
 import verticeImg from '../assets/vertice-preview.png'
 import raposinhaLinksImg from '../assets/raposinha-links-card.svg'
-import bomMotoristaImg from '../assets/bom-motorista.webp'
+import bomMotoristaImg from '../assets/bom-motorista-banner.png'
 
 export default function Projects() {
   const projects = [
@@ -23,13 +23,14 @@ export default function Projects() {
     {
       title: 'Bom Motorista',
       tech: 'React Native • Expo • TypeScript • SQLite',
-      description: 'Diário de bordo offline para motoristas de caminhão, com gráficos de condução, despesas e planejamento de viagens. Registre jornadas e combustível e exporte relatórios em PDF e CSV.',
+      description: 'Diário de bordo offline para motoristas de caminhão, com atalhos para registrar despesas e planejar viagens, gráficos interativos de condução e relatórios em PDF e CSV.',
       image: bomMotoristaImg,
+      imageAlt: 'Banner ilustrativo do Bom Motorista com o logotipo e a tela de carregamento',
       link: null,
       download: {
-        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.2.0/Bom-Motorista-0.2.0.apk',
+        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.3.1/Bom-Motorista-0.3.1.apk',
         label: 'Baixar APK · Android',
-        note: 'Versão de teste 0.2.0 · Android 7.0+ (ARM). Abra o APK no celular para instalar ou atualizar.',
+        note: 'Versão de teste 0.3.1 · Android 7.0+ (ARM). Inclui o novo ícone e a tela de carregamento.',
       },
     },
     {
@@ -73,7 +74,7 @@ export default function Projects() {
             {project.image ? (
               <img
                 src={project.image}
-                alt={project.title}
+                alt={project.imageAlt ?? project.title}
                 className={`h-40 w-full sm:h-48 lg:h-56 ${project.download ? "object-contain bg-[#182438]" : "object-cover"}`}
               />
             ) : (
