@@ -28,9 +28,9 @@ export default function Projects() {
       imageAlt: 'Banner ilustrativo do Bom Motorista com o logotipo e a tela de carregamento',
       link: null,
       download: {
-        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.4.1/Bom-Motorista-0.4.1.apk',
+        url: 'https://github.com/Theuus12/portfolio-dev/releases/download/bom-motorista-v0.4.2/Bom-Motorista-0.4.2.apk',
         label: 'Baixar APK · Android',
-        note: 'Versão de teste 0.4.1 · Android 7.0+ (ARM). Abra o APK no celular para instalar ou atualizar.',
+        note: 'Versão de teste 0.4.2 · Android 7.0+ (ARM). Inclui relógio e cartões de turno reorganizados.',
       },
     },
     {
