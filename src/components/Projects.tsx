@@ -117,7 +117,7 @@ export default function Projects() {
                 <div className="px-4 pb-5 sm:px-5">
                   <div className="flex flex-wrap gap-3 text-sm font-bold">
                     <button type="button" disabled className="cursor-not-allowed rounded-lg bg-white/10 px-4 py-2 text-gray-300">
-                      Android · Em breve
+                      Android · Download indisponível
                     </button>
                     <button
                       type="button"
@@ -126,17 +126,19 @@ export default function Projects() {
                       onClick={() => setShowIos(!showIos)}
                       className="cursor-pointer rounded-lg bg-amber-300 px-4 py-2 text-slate-950 hover:bg-amber-200"
                     >
-                      iOS · Como instalar
+                      iOS · Instalação e uso
                     </button>
                   </div>
                   <div id="lista-ios" hidden={!showIos} className="mt-4 text-sm text-gray-300">
-                    <p>O link do app ainda não está disponível. Quando estiver, siga estes passos no iPhone.</p>
+                    <p>No iPhone, a instalação é pelo Safari, sem download pela App Store. O link da versão web ainda não está disponível.</p>
                     <ol className="mt-2 list-decimal space-y-1 pl-5">
-                      <li>Abra o link do Põe na Lista no Safari.</li>
+                      <li>Quando o link estiver disponível, abra o Põe na Lista no Safari.</li>
                       <li>Toque em Compartilhar ou abra o menu da página e escolha Compartilhar.</li>
                       <li>Escolha Adicionar à Tela de Início.</li>
                       <li>Ative Abrir como App da Web, se aparecer, e toque em Adicionar.</li>
                     </ol>
+                    <p className="mt-3">Abra o app pelo ícone na Tela de Início. Entre na sua conta ou continue como visitante. Escolha a data e adicione os produtos com as quantidades.</p>
+                    <p className="mt-2">Para compartilhar uma lista, entre na sua conta e escolha Criar grupo. Se recebeu um convite, toque em Entrar com código.</p>
                   </div>
                 </div>
               )}
