@@ -116,9 +116,9 @@ export default function Projects() {
               {project.installation && (
                 <div className="px-4 pb-5 sm:px-5">
                   <div className="flex flex-wrap gap-3 text-sm font-bold">
-                    <button type="button" disabled className="cursor-not-allowed rounded-lg bg-white/10 px-4 py-2 text-gray-300">
-                      Android · Download indisponível
-                    </button>
+                    <a href="/poe-na-lista/" className="rounded-lg bg-amber-300 px-4 py-2 text-slate-950 hover:bg-amber-200">
+                      Android · Abrir na web
+                    </a>
                     <button
                       type="button"
                       aria-expanded={showIos}
@@ -129,10 +129,11 @@ export default function Projects() {
                       iOS · Instalação e uso
                     </button>
                   </div>
+                  <p className="mt-3 text-sm text-gray-300">No Android, abra o app no Chrome e escolha Adicionar à tela inicial no menu. Esta é a versão web, sem APK.</p>
                   <div id="lista-ios" hidden={!showIos} className="mt-4 text-sm text-gray-300">
-                    <p>No iPhone, a instalação é pelo Safari, sem download pela App Store. O link da versão web ainda não está disponível.</p>
+                    <p>No iPhone, use o Safari para adicionar o app web à Tela de Início.</p>
                     <ol className="mt-2 list-decimal space-y-1 pl-5">
-                      <li>Quando o link estiver disponível, abra o Põe na Lista no Safari.</li>
+                      <li><a className="underline text-amber-300" href="/poe-na-lista/">Abrir o Põe na Lista no Safari</a></li>
                       <li>Toque em Compartilhar ou abra o menu da página e escolha Compartilhar.</li>
                       <li>Escolha Adicionar à Tela de Início.</li>
                       <li>Ative Abrir como App da Web, se aparecer, e toque em Adicionar.</li>
