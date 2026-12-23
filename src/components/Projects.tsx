@@ -1,4 +1,3 @@
-import indieImg from '../assets/jogo-indie.png'
 import origensImg from '../assets/origens.png'
 import olhaImg from '../assets/olhaoproduto.png'
 import verticeImg from '../assets/vertice-preview.png'
@@ -7,19 +6,6 @@ import bomMotoristaImg from '../assets/bom-motorista-banner.png'
 
 export default function Projects() {
   const projects = [
-    {
-      title: 'Jogo Indie',
-      current: true,
-      tech: 'Godot 4 • GDScript • Gameplay 3D',
-      description: 'Beta 0.3.0: sobrevivência 3D com mapa ampliado, minimapa, colinas e totens de buffs. Salvas de flechas, escudo, pulos extras, cristais e hordas de até 100 inimigos. Um altar invoca o boss caveira e libera novos monstros após sua derrota. Desenvolvido em Godot com apoio de IA.',
-      image: indieImg,
-      link: 'https://github.com/Theuus12/chaosboundprototipe',
-      download: {
-        url: 'https://github.com/Theuus12/chaosboundprototipe/releases/download/v0.3.0-beta/Chaosbound-Beta-0.3.0-Windows-x64.zip',
-        label: 'Baixar beta · Windows 64 bits',
-        note: 'Extraia o ZIP e abra o executável. Versão experimental 0.3.0.',
-      },
-    },
     {
       title: 'Bom Motorista',
       tech: 'React Native • Expo • TypeScript • SQLite',
@@ -81,12 +67,11 @@ export default function Projects() {
               <div className="h-40 bg-gradient-to-br from-purple-600 to-blue-600 sm:h-48 lg:h-56" />
             )}
 
-            {project.current && <span className="current-project-badge">Projeto atual</span>}
             <div className="p-4 sm:p-5">
               <h3 className="text-lg font-bold sm:text-xl">{project.title}</h3>
               <p className="mt-2 text-xs text-gray-400 sm:text-sm">{project.tech}</p>
               <p className="mt-3 text-sm text-gray-500">{project.description}</p>
-              {project.link && !project.current && (
+              {project.link && (
                 <span className="mt-4 inline-block text-purple-400">
                   {project.link.startsWith('https://github.com/') ? 'Ver reposit\u00f3rio' : 'Ver Projeto'}
                 </span>
@@ -94,7 +79,7 @@ export default function Projects() {
             </div>
             </>
           )
-          const cardClassName = `${project.current ? "current-project-card" : ""} relative block w-full max-w-md mx-auto overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-inherit no-underline ${project.link ? 'transition-all duration-300 hover:-translate-y-2 hover:border-purple-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]' : ''}`
+          const cardClassName = `relative block w-full max-w-md mx-auto overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-inherit no-underline ${project.link ? 'transition-all duration-300 hover:-translate-y-2 hover:border-purple-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.35)]' : ''}`
 
           return project.download ? (
             <article key={project.title} className={cardClassName}>
@@ -107,9 +92,6 @@ export default function Projects() {
                 >
                   {project.download.label}
                 </a>
-                {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-sm text-gray-200 hover:border-amber-300">
-                  Ver código
-                </a>}
               </div>
               <p className="px-4 pb-5 text-xs text-gray-400 sm:px-5">{project.download.note}</p>
             </article>
