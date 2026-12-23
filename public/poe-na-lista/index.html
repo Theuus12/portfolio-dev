@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ee">
-<title>Põe na Lista</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Põe na Lista"><title>Põe na Lista</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#faf7ee;color:#153e34;font:16px system-ui,sans-serif}
@@ -5778,4 +5778,6 @@ function sendChange(promise){
 
 })()
 </script>
-</html>
+<script>
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+</script></html>

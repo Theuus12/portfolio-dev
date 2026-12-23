@@ -12,7 +12,7 @@ export default function Projects() {
     {
       title: 'Põe na Lista',
       tech: 'HTML • CSS • JavaScript • Firebase Firestore',
-      description: 'App em desenvolvimento para organizar as compras do mês. Convide outras pessoas para compartilhar listas, acompanhe as alterações em tempo real e veja quanto cada pessoa gastou.',
+      description: 'App em desenvolvimento para organizar as compras do mês. Convide outras pessoas para compartilhar listas, acompanhe as alterações em tempo real e acompanhe seus gastos pessoais.',
       image: listaImg,
       link: null,
       installation: true,
@@ -116,8 +116,8 @@ export default function Projects() {
               {project.installation && (
                 <div className="px-4 pb-5 sm:px-5">
                   <div className="flex flex-wrap gap-3 text-sm font-bold">
-                    <a href="/poe-na-lista/" className="rounded-lg bg-amber-300 px-4 py-2 text-slate-950 hover:bg-amber-200">
-                      Android · Abrir na web
+                    <a href="/downloads/Poe-na-Lista-0.1.0.apk" download className="rounded-lg bg-amber-300 px-4 py-2 text-slate-950 hover:bg-amber-200">
+                      Android · Baixar APK
                     </a>
                     <button
                       type="button"
@@ -129,16 +129,16 @@ export default function Projects() {
                       iOS · Instalação e uso
                     </button>
                   </div>
-                  <p className="mt-3 text-sm text-gray-300">No Android, abra o app no Chrome e escolha Adicionar à tela inicial no menu. Esta é a versão web, sem APK.</p>
+                  <p className="mt-3 text-sm text-gray-300">Versão de teste 0.1.0 · Android 8 ou superior. No iPhone, use a versão web pelo Safari.</p>
                   <div id="lista-ios" hidden={!showIos} className="mt-4 text-sm text-gray-300">
-                    <p>No iPhone, use o Safari para adicionar o app web à Tela de Início.</p>
+                    <p>No Safari, adicione o app web à Tela de Início.</p>
                     <ol className="mt-2 list-decimal space-y-1 pl-5">
                       <li><a className="underline text-amber-300" href="/poe-na-lista/">Abrir o Põe na Lista no Safari</a></li>
                       <li>Toque em Compartilhar ou abra o menu da página e escolha Compartilhar.</li>
-                      <li>Escolha Adicionar à Tela de Início.</li>
+                      <li>Escolha Adicionar à Tela de Início. Se necessário, procure em Editar Ações.</li>
                       <li>Ative Abrir como App da Web, se aparecer, e toque em Adicionar.</li>
                     </ol>
-                    <p className="mt-3">Abra o app pelo ícone na Tela de Início. Entre na sua conta ou continue como visitante. Escolha a data e adicione os produtos com as quantidades.</p>
+                    <p className="mt-3">Na primeira vez, abra o app pelo ícone com internet. Entre na sua conta ou continue como visitante. Escolha a data e adicione os produtos com as quantidades.</p>
                     <p className="mt-2">Para compartilhar uma lista, entre na sua conta e escolha Criar grupo. Se recebeu um convite, toque em Entrar com código.</p>
                   </div>
                 </div>
