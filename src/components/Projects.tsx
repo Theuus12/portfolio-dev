@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import listaImg from '../assets/poe-na-lista.svg'
 import origensImg from '../assets/origens.png'
 import olhaImg from '../assets/olhaoproduto.png'
 import verticeImg from '../assets/vertice-preview.png'
@@ -5,7 +7,16 @@ import raposinhaLinksImg from '../assets/raposinha-links-card.svg'
 import bomMotoristaImg from '../assets/bom-motorista-banner.png'
 
 export default function Projects() {
+  const [showIos, setShowIos] = useState(false)
   const projects = [
+    {
+      title: 'Põe na Lista',
+      tech: 'HTML • CSS • JavaScript • Firebase Firestore',
+      description: 'App em desenvolvimento para organizar as compras do mês. Convide outras pessoas para compartilhar listas, acompanhe as alterações em tempo real e veja quanto cada pessoa gastou.',
+      image: listaImg,
+      link: null,
+      installation: true,
+    },
     {
       title: 'Bom Motorista',
       tech: 'React Native • Expo • TypeScript • SQLite',
@@ -102,6 +113,33 @@ export default function Projects() {
           ) : (
             <article key={project.title} className={cardClassName}>
               {cardContent}
+              {project.installation && (
+                <div className="px-4 pb-5 sm:px-5">
+                  <div className="flex flex-wrap gap-3 text-sm font-bold">
+                    <button type="button" disabled className="cursor-not-allowed rounded-lg bg-white/10 px-4 py-2 text-gray-300">
+                      Android · Em breve
+                    </button>
+                    <button
+                      type="button"
+                      aria-expanded={showIos}
+                      aria-controls="lista-ios"
+                      onClick={() => setShowIos(!showIos)}
+                      className="cursor-pointer rounded-lg bg-amber-300 px-4 py-2 text-slate-950 hover:bg-amber-200"
+                    >
+                      iOS · Como instalar
+                    </button>
+                  </div>
+                  <div id="lista-ios" hidden={!showIos} className="mt-4 text-sm text-gray-300">
+                    <p>O link do app ainda não está disponível. Quando estiver, siga estes passos no iPhone.</p>
+                    <ol className="mt-2 list-decimal space-y-1 pl-5">
+                      <li>Abra o link do Põe na Lista no Safari.</li>
+                      <li>Toque em Compartilhar ou abra o menu da página e escolha Compartilhar.</li>
+                      <li>Escolha Adicionar à Tela de Início.</li>
+                      <li>Ative Abrir como App da Web, se aparecer, e toque em Adicionar.</li>
+                    </ol>
+                  </div>
+                </div>
+              )}
             </article>
           )
         })}
